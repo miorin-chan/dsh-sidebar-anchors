@@ -1,7 +1,6 @@
 {
   "name": "@miorin/dsh-sidebar-anchors",
   "version": "0.1.0",
-  "private": true,
   "license": "MIT",
   "type": "module",
   "description": "Shared collapsed-sidebar anchor coordination and footer vertical-space observation for DeepSeek Harness client plugins.",
@@ -46,5 +45,17 @@
     "@types/react": "19.3.3",
     "react": "19.3.1",
     "typescript": "5.7.3"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/miorin-chan/dsh-sidebar-anchors.git"
+  },
+  "homepage": "https://github.com/miorin-chan/dsh-sidebar-anchors#readme",
+  "bugs": {
+    "url": "https://github.com/miorin-chan/dsh-sidebar-anchors/issues"
   }
 }

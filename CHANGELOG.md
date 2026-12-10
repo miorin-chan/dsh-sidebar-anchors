@@ -2,7 +2,7 @@
 
 All notable changes to `@miorin/dsh-sidebar-anchors` will be documented in this file.
 
-## [Unreleased]
+## 0.1.0 — 2026-12-10
 
 - Initial shared collapsed-sidebar anchor coordinator (`useCollapsedAnchor`, `isRelevantFrameMutation`)
   and footer vertical-space observer (`observeSidebarFooterSpace`) extracted from `dsh-acp-agents`,
