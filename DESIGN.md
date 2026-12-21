@@ -19,7 +19,8 @@ DSH `0.2.3-alpha.4` 尚未开放收起态侧栏顶栏按钮列表槽，
 
 | 提供 | 不提供 |
 | --- | --- |
-| `useCollapsedAnchor` 与 `isRelevantFrameMutation`（支持 `header-seat` / `windows-caption` / `rail` 三形态及多插件按 `order` 排队） | 具体按钮、气泡、胶囊的 React 渲染与样式 |
+| `useCollapsedAnchor` 与 `isRelevantFrameMutation`（支持左侧 `header-seat` / `windows-caption` / `rail` 三形态及多插件按 `order` 排队） | 具体按钮、气泡、胶囊的 React 渲染与样式 |
+| `useSidebarCollapsed`、`useBlankHeaderAnchor`、`findBlankCornerInsertionTarget` 与 `isRelevantBlankHeaderMutation`（供右侧标题栏公开槽位感知左侧栏折叠态，并在空白新会话页 `[data-conversation-header-corner]` 按 `order` 排队且避开右侧栏内嵌会话与全局面板） | 弹窗/浮窗状态管理与业务数据统计 |
 | `observeSidebarFooterSpace`（自适应测算 `sidebar.footer.action` 折叠区可用纵向高度并写入 CSS 自定义属性） | 侧栏列表自身的折叠动画、快捷键与业务状态 |
 
 ## 分发：构建期内联

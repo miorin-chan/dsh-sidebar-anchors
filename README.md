@@ -21,7 +21,13 @@ pnpm add -D @miorin/dsh-sidebar-anchors
 - `useCollapsedAnchor(overlayRef, active, options?)`: resolves adaptive collapsed-sidebar portal targets
   across macOS/drawer `header-seat`, Windows `windows-caption`, and 56 px Web `rail` layouts
   while cooperatively ordering sibling plugins and restoring host clearance CSS variables.
-- `isRelevantFrameMutation`: filters frame `MutationObserver` records to ignore streaming conversation updates.
+- `useSidebarCollapsed(ref?)`: observes `[data-sidebar-collapsed]` on `AppFrame` without subtree churn
+  and returns `false` for embedded conversations inside `[data-rightbar-col]`.
+- `useBlankHeaderAnchor(active, options?)`: resolves an ordered portal span inside `[data-conversation-header-corner]`
+  on blank Hero conversations while the left sidebar is collapsed, returning `null`
+  on active conversations (use `conversation.session.header.utilities`) and global panels.
+- `isRelevantFrameMutation` / `isRelevantBlankHeaderMutation` / `findBlankCornerInsertionTarget`:
+  helpers filtering frame `MutationObserver` noise and ordering blank-header anchors.
 - `observeSidebarFooterSpace(section, setClipped, options)`:
   observes remaining left-sidebar height above footer controls
   and writes a CSS custom property capping expandable list height.

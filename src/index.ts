@@ -10,3 +10,10 @@ export {
   observeSidebarFooterSpace,
   type SidebarFooterSpaceOptions,
 } from './footer-space.js'
+export {
+  findBlankCornerInsertionTarget,
+  isRelevantBlankHeaderMutation,
+  useBlankHeaderAnchor,
+  useSidebarCollapsed,
+  type BlankHeaderAnchorOptions,
+} from './right-header-anchor.js'
