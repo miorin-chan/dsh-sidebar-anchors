@@ -137,6 +137,11 @@ export function findBlankCornerInsertionTarget(
   return null
 }
 
+function mutationObserverOf(frame: HTMLElement): typeof MutationObserver | undefined {
+  return frame.ownerDocument?.defaultView?.MutationObserver
+    ?? (typeof MutationObserver === 'function' ? MutationObserver : undefined)
+}
+
 /**
  * Observe whether the host `AppFrame` currently has its left sidebar collapsed
  * (`[data-sidebar-collapsed]`). Watches only the frame's own attribute (no subtree).
@@ -152,8 +157,9 @@ export function useSidebarCollapsed(ref?: RefObject<HTMLElement | null>): boolea
     }
     sync()
     const frame = isInsideRightbar(ref) ? null : findAppFrame(ref)
-    if (frame === null || typeof MutationObserver !== 'function') return
-    const observer = new MutationObserver(sync)
+    const Observer = frame === null ? undefined : mutationObserverOf(frame)
+    if (frame === null || Observer === undefined) return
+    const observer = new Observer(sync)
     observer.observe(frame, { attributes: true, attributeFilter: ['data-sidebar-collapsed'] })
     return () => { observer.disconnect() }
   }, [ref])
@@ -255,8 +261,9 @@ export function useBlankHeaderAnchor(
 
     resolve()
 
-    const observer = typeof MutationObserver === 'function'
-      ? new MutationObserver(records => {
+    const Observer = mutationObserverOf(frame)
+    const observer = Observer !== undefined
+      ? new Observer(records => {
           if (records.some(record => isRelevantBlankHeaderMutation(record, frame, currentMount))) schedule()
         })
       : undefined
