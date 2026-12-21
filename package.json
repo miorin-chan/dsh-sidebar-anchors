@@ -1,6 +1,6 @@
 {
   "name": "@miorin/dsh-sidebar-anchors",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "MIT",
   "type": "module",
   "description": "Shared collapsed-sidebar anchor coordination and footer vertical-space observation for DeepSeek Harness client plugins.",
