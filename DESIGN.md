@@ -4,8 +4,7 @@
 
 ## 动机
 
-DSH `0.2.3-alpha.4` 尚未开放收起态侧栏顶栏按钮列表槽，
-也没有为 `sidebar.footer.action` 折叠列表提供内置的剩余高度测算工具。
+当前 DSH 尚未开放收起态侧栏顶栏按钮列表槽，也没有为 `sidebar.footer.action` 折叠列表提供内置的剩余高度测算工具。
 工作区中 `dsh-acp-agents`、`dsh-collapsed-sidebar-status` 与 `dsh-background-jobs-sidebar` 原本各自维护独
 立的 `MutationObserver` DOM 锚点定位器与侧栏底栏空间观测器，并在源码中硬编码彼此的 DOM 属性以排布先后顺序。
 
