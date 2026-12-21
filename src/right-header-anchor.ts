@@ -56,7 +56,7 @@ function findAppFrame(ref?: RefObject<HTMLElement | null>): HTMLElement | null {
 }
 
 function isInsideRightbar(ref?: RefObject<HTMLElement | null>): boolean {
-  return ref?.current != null && ref.current.closest?.(RIGHTBAR_SELECTOR) !== null
+  return ref?.current != null && ref.current.closest?.(RIGHTBAR_SELECTOR) != null
 }
 
 function readSidebarCollapsed(ref?: RefObject<HTMLElement | null>): boolean {
@@ -64,7 +64,7 @@ function readSidebarCollapsed(ref?: RefObject<HTMLElement | null>): boolean {
   const frame = findAppFrame(ref)
   if (frame !== null) return frame.hasAttribute('data-sidebar-collapsed')
   const owner = ref?.current?.ownerDocument ?? (typeof document !== 'undefined' ? document : undefined)
-  return owner?.querySelector?.('[data-sidebar-collapsed]') !== null
+  return owner?.querySelector?.('[data-sidebar-collapsed]') != null
 }
 
 function queryMainElement(frame: HTMLElement, selector: string): HTMLElement | null {
@@ -72,7 +72,7 @@ function queryMainElement(frame: HTMLElement, selector: string): HTMLElement | n
   if (!matches) return null
   for (let i = 0; i < matches.length; i += 1) {
     const el = matches[i]
-    if (el !== undefined && el.closest?.(RIGHTBAR_SELECTOR) === null) return el
+    if (el !== undefined && el.closest?.(RIGHTBAR_SELECTOR) == null) return el
   }
   return null
 }
