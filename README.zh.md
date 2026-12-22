@@ -19,4 +19,4 @@
   在常规对话页与全局面板自动返回 `null`。
 - `isRelevantFrameMutation` / `isRelevantBlankHeaderMutation` / `findBlankCornerInsertionTarget`：
   过滤流式对话 DOM 变更与计算空白页锚点插入顺序的纯辅助函数。
-- `observeSidebarFooterSpace(section, setClipped, options)`：动态测算侧栏底栏折叠列表可用高度并写入 CSS 自定义属性。
+- `observeSidebarFooterSpace(section, setClipped, options)`：动态测算侧栏底栏可展开列表的可用高度并写入 CSS 自定义属性。
